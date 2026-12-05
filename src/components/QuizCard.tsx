@@ -116,9 +116,9 @@ export function QuizCard({ kind, slug, questions: source }: { kind: "learn" | "c
               <span
                 className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold ${
                   revealed && opt.correct
-                    ? "border-ok bg-ok text-white"
+                    ? "border-ok bg-ok text-on-accent"
                     : revealed && isPicked
-                      ? "border-err bg-err text-white"
+                      ? "border-err bg-err text-on-accent"
                       : "border-line text-muted"
                 }`}
               >
@@ -147,7 +147,7 @@ export function QuizCard({ kind, slug, questions: source }: { kind: "learn" | "c
           <button
             type="button"
             onClick={next}
-            className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
+            className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-strong"
           >
             {step + 1 < questions.length ? "Следующий вопрос →" : "Показать результат"}
           </button>

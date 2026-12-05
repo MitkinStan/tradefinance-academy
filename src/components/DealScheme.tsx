@@ -94,7 +94,7 @@ export function DealScheme({ scheme }: { scheme: Scheme }) {
               textAnchor="middle"
               fontSize={14}
               fontWeight={700}
-              className={a.tone === "bank" ? "fill-white" : "fill-ink"}
+              className={a.tone === "bank" ? "fill-on-accent" : "fill-ink"}
             >
               {a.label}
             </text>

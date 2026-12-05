@@ -1,21 +1,66 @@
 @import "tailwindcss";
 
-@theme {
-  --color-canvas: #f6f7fb;
-  --color-card: #ffffff;
-  --color-ink: #0f172a;
-  --color-ink-soft: #475569;
-  --color-muted: #64748b;
-  --color-line: #e2e8f0;
-  --color-accent: #4f46e5;
-  --color-accent-strong: #4338ca;
-  --color-accent-soft: #eef2ff;
-  --color-ok: #059669;
-  --color-ok-soft: #ecfdf5;
-  --color-err: #e11d48;
-  --color-err-soft: #fff1f2;
-  --color-warn-soft: #fffbeb;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+/* Two color schemes: dark (default, adapted from the reference site) and light.
+   To tweak a scheme, edit the --c-* values below; components use the semantic tokens only. */
+:root {
+  --c-canvas: #101310;
+  --c-card: #1b201b;
+  --c-ink: #f4f6ee;
+  --c-ink-soft: #cdd3c6;
+  --c-muted: #a8b0a4;
+  --c-line: #343c32;
+  --c-accent: #c8f53a;
+  --c-accent-strong: #dcff6a;
+  --c-accent-soft: #232d19;
+  --c-on-accent: #101310;
+  --c-ok: #7fe0a0;
+  --c-ok-soft: #17291d;
+  --c-err: #ff6b73;
+  --c-err-soft: #2e1a1c;
+  --c-warn-soft: #2b2615;
+  --c-grid: rgb(200 245 58 / 0.05);
+  --c-ring: rgb(124 140 85 / 0.35);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --c-canvas: #f4f6ee;
+  --c-card: #ffffff;
+  --c-ink: #101310;
+  --c-ink-soft: #3a4236;
+  --c-muted: #5f695a;
+  --c-line: #dde3d2;
+  --c-accent: #4d7c0f;
+  --c-accent-strong: #3f6212;
+  --c-accent-soft: #ecf5d6;
+  --c-on-accent: #ffffff;
+  --c-ok: #15803d;
+  --c-ok-soft: #e6f6ea;
+  --c-err: #dc2626;
+  --c-err-soft: #fdecec;
+  --c-warn-soft: #fff7e0;
+  --c-grid: rgb(77 124 15 / 0.07);
+  --c-ring: rgb(77 124 15 / 0.25);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--c-canvas);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-strong: var(--c-accent-strong);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-on-accent: var(--c-on-accent);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-err: var(--c-err);
+  --color-err-soft: var(--c-err-soft);
+  --color-warn-soft: var(--c-warn-soft);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
@@ -26,14 +71,14 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 /* Мягкая сетка-фон для hero-блоков */
 .hero-grid {
   background-image:
-    linear-gradient(to right, rgb(15 23 42 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 23 42 / 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--c-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--c-grid) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }

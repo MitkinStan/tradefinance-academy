@@ -31,7 +31,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       </nav>
 
       <header className="mt-4">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{c.title}</h1>
+        <h1 className="text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">{c.title}</h1>
         <p className="mt-2 text-[15px] text-muted">
           Прочитайте рассказ собственника и решите {c.questions.length} ситуации. Подсказки по продуктам
           откроются после каждого ответа.

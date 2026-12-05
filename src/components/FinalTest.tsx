@@ -81,8 +81,8 @@ export function FinalTest() {
     return (
       <div className="fade-in flex flex-col gap-6">
         <div className="rounded-2xl border border-line bg-card p-6 text-center sm:p-10">
-          <div className={`mx-auto grid h-16 w-16 place-items-center rounded-full text-3xl ${passed ? "bg-ok-soft" : "bg-warn-soft"}`}>
-            {passed ? "🏆" : "📚"}
+          <div className={`mx-auto grid h-16 w-16 place-items-center rounded-full text-3xl font-semibold ${passed ? "bg-ok-soft text-ok" : "bg-warn-soft text-ink-soft"}`}>
+            {passed ? "✓" : "↻"}
           </div>
           <h2 className="mt-4 text-2xl font-bold sm:text-3xl">
             {score} из {total} · {Math.round((score / total) * 100)}%
@@ -98,7 +98,7 @@ export function FinalTest() {
           <button
             type="button"
             onClick={start}
-            className="mt-6 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
+            className="mt-6 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-strong"
           >
             Пройти ещё раз (новые вопросы)
           </button>
@@ -179,7 +179,7 @@ export function FinalTest() {
               >
                 <span
                   className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold ${
-                    isPicked ? "border-accent bg-accent text-white" : "border-line text-muted"
+                    isPicked ? "border-accent bg-accent text-on-accent" : "border-line text-muted"
                   }`}
                 >
                   {String.fromCharCode(65 + i)}
@@ -203,7 +203,7 @@ export function FinalTest() {
             type="button"
             onClick={() => move(1)}
             disabled={!canNext}
-            className="rounded-full bg-accent px-6 py-2 text-sm font-semibold text-white transition-colors enabled:hover:bg-accent-strong disabled:opacity-40"
+            className="rounded-full bg-accent px-6 py-2 text-sm font-semibold text-on-accent transition-colors enabled:hover:bg-accent-strong disabled:opacity-40"
           >
             {step + 1 === total ? "Завершить тест" : "Далее →"}
           </button>
@@ -238,7 +238,7 @@ export function FinalTest() {
       <button
         type="button"
         onClick={start}
-        className="mt-6 w-full rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-strong sm:w-auto"
+        className="mt-6 w-full rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-strong sm:w-auto"
       >
         Начать тест →
       </button>

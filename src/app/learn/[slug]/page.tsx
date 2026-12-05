@@ -59,10 +59,10 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
 
       <header className="mt-4">
         <div className="flex items-center gap-3">
-          <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">{block.no}</span>
+          <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-on-accent">{block.no}</span>
           <span className="text-xs font-semibold uppercase tracking-widest text-muted">{section.title}</span>
         </div>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{block.title}</h1>
+        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">{block.title}</h1>
         <p className="mt-2 text-[15px] font-medium text-accent-strong">{block.tagline}</p>
       </header>
 

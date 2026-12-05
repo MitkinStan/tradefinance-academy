@@ -58,9 +58,6 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
       <div className="fade-in flex flex-col gap-6">
         <div className="rounded-2xl border border-line bg-card p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent-soft text-2xl" aria-hidden="true">
-              {businessCase.emoji}
-            </span>
             <div>
               <p className="text-sm font-semibold text-accent-strong">{story.owner}</p>
               <p className="text-sm text-muted">{story.company}</p>
@@ -91,7 +88,7 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
         <button
           type="button"
           onClick={() => setStarted(true)}
-          className="w-full rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-strong sm:w-auto sm:self-start sm:px-10"
+          className="w-full rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-strong sm:w-auto sm:self-start sm:px-10"
         >
           К ситуациям ({questions.length}) →
         </button>
@@ -104,8 +101,8 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
     return (
       <div className="fade-in flex flex-col gap-6">
         <div className="rounded-2xl border border-line bg-card p-6 text-center sm:p-10">
-          <div className={`mx-auto grid h-16 w-16 place-items-center rounded-full text-3xl ${passed ? "bg-ok-soft" : "bg-warn-soft"}`}>
-            {passed ? "🎯" : "🧭"}
+          <div className={`mx-auto grid h-16 w-16 place-items-center rounded-full text-3xl font-semibold ${passed ? "bg-ok-soft text-ok" : "bg-warn-soft text-ink-soft"}`}>
+            {passed ? "✓" : "↻"}
           </div>
           <h2 className="mt-4 text-2xl font-bold">
             {correct} из {questions.length} ситуаций решено верно
@@ -121,7 +118,7 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
             </button>
             <Link
               href="/cases"
-              className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
+              className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-strong"
             >
               Другие кейсы →
             </Link>
@@ -170,9 +167,9 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
               <span
                 className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold ${
                   revealed && opt.correct
-                    ? "border-ok bg-ok text-white"
+                    ? "border-ok bg-ok text-on-accent"
                     : revealed && isPicked
-                      ? "border-err bg-err text-white"
+                      ? "border-err bg-err text-on-accent"
                       : "border-line text-muted"
                 }`}
               >
@@ -212,7 +209,7 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
           <button
             type="button"
             onClick={next}
-            className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
+            className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-strong"
           >
             {step + 1 < questions.length ? "Следующая ситуация →" : "Итог кейса"}
           </button>

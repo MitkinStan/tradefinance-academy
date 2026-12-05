@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function LearnPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <header className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">Блок 1 · Обучение</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Продукты торгового финансирования</h1>
+        <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">Продукты торгового финансирования</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">
           Шестнадцать блоков по пяти разделам, собранных из рабочих презентаций. В каждом — суть продукта,
           выгоды сторон, условия и схема работы, в конце — мини-тест из трёх вопросов.
@@ -29,7 +29,7 @@ export default function LearnPage() {
         {sections.map((section) => (
           <section key={section.slug} aria-labelledby={`sec-${section.slug}`}>
             <div className="flex items-baseline gap-3">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent text-sm font-bold text-white">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent">
                 {section.no}
               </span>
               <h2 id={`sec-${section.slug}`} className="text-xl font-bold tracking-tight sm:text-2xl">
@@ -38,21 +38,26 @@ export default function LearnPage() {
             </div>
             <p className="mt-2 ml-11 text-sm leading-relaxed text-muted">{section.summary}</p>
 
-            <div className="mt-4 ml-0 grid gap-3 sm:ml-11 sm:grid-cols-2">
+            <div className="mt-4 grid gap-x-10 sm:ml-11 sm:grid-cols-2">
               {section.blocks.map((block) => (
                 <Link
                   key={block.slug}
                   href={`/learn/${block.slug}`}
-                  className="group flex flex-col rounded-2xl border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md"
+                  className="group grid grid-cols-[44px_1fr_28px] items-start gap-2 border-t border-line py-4 transition-colors hover:border-accent"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-canvas px-2.5 py-1 text-xs font-bold text-muted">{block.no}</span>
-                    <LearnDoneChip slug={block.slug} />
-                  </div>
-                  <h3 className="mt-3 font-semibold leading-snug group-hover:text-accent-strong">{block.title}</h3>
-                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{block.tagline}</p>
-                  <span className="mt-3 text-sm font-semibold text-accent">
-                    Открыть блок <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+                  <span className="pt-1 text-xs text-muted">{block.no}</span>
+                  <span>
+                    <span className="block text-[17px] font-medium leading-snug group-hover:text-accent">{block.title}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-muted">{block.tagline}</span>
+                    <span className="mt-2 block">
+                      <LearnDoneChip slug={block.slug} />
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="grid h-7 w-7 place-items-center rounded-full border border-line text-lg leading-none transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent"
+                  >
+                    +
                   </span>
                 </Link>
               ))}

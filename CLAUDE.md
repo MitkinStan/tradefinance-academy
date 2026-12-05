@@ -19,6 +19,12 @@ This is a static MVP for employee training. There is no AI/LLM generation, no ba
 - Learning content lives in `src/data/*.ts` (`products.ts`, `cases.ts`, `quiz-extra.ts`) and is derived from the decks in `tz/` (pptx/docx). Keep user-facing text in Russian.
 - User progress is stored only in `localStorage` (`src/lib/progress.ts`) under the versioned key `tf-progress-v1`. If the `Progress` shape changes, bump the key version.
 
+- Deal schemes live in `src/data/schemes.ts` keyed by block slug and are rendered by `DealScheme` as sequence diagrams (actors = columns, flows = rows). Blocks 3.3 and 5.1 have no scheme. No Sber logos for now (explicit decision).
+- Quiz/case options are shuffled deterministically (`src/lib/shuffle.ts`, hydration-safe); the final test (`FinalTest.tsx`) uses true random draws. A block counts as passed when `isPassed` is true (score/total ≥ 2/3). External-store snapshots must be cached (`getProgressSnapshot`), otherwise `useSyncExternalStore` loops.
+- `src/proxy.ts` (Next 16 replacement for middleware) gates the site with HTTP Basic auth when `SITE_PASSWORD` is set. Deploys: Vercel, auto-deploy from `main` of `MitkinStan/tradefinance-academy`. All commits must be authored as MitkinStan. `tz/` and `.omc/` are gitignored.
+
+- Two color schemes (dark default, light) are CSS variables `--c-*` in `src/app/globals.css`, switched by `data-theme` on `<html>` (`ThemeToggle`, saved in `tf-theme`). Use semantic tokens (`bg-card`, `text-accent`, `text-on-accent`), never raw colors. Visual style is adapted from fot-manager-training.ru (lime accent, Manrope, numbered rows with a "+" circle); no heavy animation.
+
 ## Conventions
 
 - Code comments, identifiers and commit messages are in English, even though UI text and content are Russian.
