@@ -39,7 +39,7 @@ export function CaseList() {
           type="button"
           onClick={() => slugs && redrawCaseSet(slugs)}
           disabled={!slugs}
-          className="rounded-full border border-line px-5 py-2 text-sm font-semibold text-ink-soft transition-colors hover:border-accent hover:text-accent-strong disabled:opacity-50"
+          className="rounded-full border border-line-strong px-5 py-2 text-sm font-semibold text-ink-soft transition-colors hover:border-accent hover:text-accent-strong disabled:opacity-50"
         >
           ↻ Другие кейсы
         </button>

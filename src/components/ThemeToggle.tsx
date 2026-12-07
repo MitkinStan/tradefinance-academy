@@ -8,7 +8,7 @@ const KEY = "tf-theme";
 const listeners = new Set<() => void>();
 
 function getTheme(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function subscribe(cb: () => void) {
@@ -35,7 +35,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={theme === "light" ? "Включить тёмную тему" : "Включить светлую тему"}
       title={theme === "light" ? "Тёмная тема" : "Светлая тема"}
-      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-base text-ink-soft transition-colors hover:border-accent hover:text-accent"
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong text-base text-ink-soft transition-colors hover:border-accent hover:text-accent"
     >
       <span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span>
     </button>

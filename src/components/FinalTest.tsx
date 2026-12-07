@@ -33,7 +33,7 @@ function buildAttempt(): Question[] {
 }
 
 /**
- * Итоговое тестирование: 20 вопросов (по 4 на раздел), выборка новая при каждом прохождении.
+ * Итоговое тестирование: по 4 вопроса на раздел обучения, выборка новая при каждом прохождении.
  * Проверка — только в конце, с разбором ошибок и ссылками на блоки.
  */
 export function FinalTest() {
@@ -43,7 +43,7 @@ export function FinalTest() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [finished, setFinished] = useState(false);
 
-  const total = attempt?.length ?? 20;
+  const total = attempt?.length ?? sections.length * PER_SECTION;
   const passMark = Math.ceil(total * 0.8);
 
   function start() {
@@ -179,7 +179,7 @@ export function FinalTest() {
               >
                 <span
                   className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold ${
-                    isPicked ? "border-accent bg-accent text-on-accent" : "border-line text-muted"
+                    isPicked ? "border-accent bg-accent text-on-accent" : "border-line-strong text-muted"
                   }`}
                 >
                   {String.fromCharCode(65 + i)}
@@ -194,7 +194,7 @@ export function FinalTest() {
             type="button"
             onClick={() => move(-1)}
             disabled={step === 0}
-            className="rounded-full border border-line px-5 py-2 text-sm font-semibold text-ink-soft transition-colors enabled:hover:border-accent enabled:hover:text-accent-strong disabled:opacity-40"
+            className="rounded-full border border-line-strong px-5 py-2 text-sm font-semibold text-ink-soft transition-colors enabled:hover:border-accent enabled:hover:text-accent-strong disabled:opacity-40"
           >
             ← Назад
           </button>

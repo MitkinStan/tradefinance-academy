@@ -22,7 +22,7 @@ export function ProgressBar({ value, className = "" }: { value: number; classNam
       aria-valuemax={100}
     >
       <div
-        className="h-full rounded-full bg-accent transition-all duration-500"
+        className="h-full rounded-full bg-accent-gradient transition-all duration-500"
         style={{ width: `${pct}%` }}
       />
     </div>
