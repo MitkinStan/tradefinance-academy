@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="sticky top-0 z-40 border-b border-line bg-card/85 backdrop-blur">
           <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-6 px-4 sm:px-6">
             <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent">
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-gradient text-sm font-bold text-on-hero">
                 ТФ
               </span>
               <span className="hidden sm:inline">

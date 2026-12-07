@@ -123,7 +123,7 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
             <button
               type="button"
               onClick={restart}
-              className="rounded-full border border-line px-6 py-2.5 text-sm font-semibold text-ink-soft transition-colors hover:border-accent hover:text-accent-strong"
+              className="rounded-full border border-line-strong px-6 py-2.5 text-sm font-semibold text-ink-soft transition-colors hover:border-accent hover:text-accent-strong"
             >
               Пройти кейс ещё раз
             </button>
@@ -179,10 +179,10 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
               ? "border-ok bg-ok text-on-accent"
               : isSelected
                 ? "border-err bg-err text-on-accent"
-                : "border-line text-transparent"
+                : "border-line-strong text-transparent"
             : isSelected
               ? "border-accent bg-accent text-on-accent"
-              : "border-line text-transparent";
+              : "border-line-strong text-transparent";
           return (
             <button
               key={i}

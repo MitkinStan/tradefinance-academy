@@ -179,7 +179,7 @@ export function FinalTest() {
               >
                 <span
                   className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold ${
-                    isPicked ? "border-accent bg-accent text-on-accent" : "border-line text-muted"
+                    isPicked ? "border-accent bg-accent text-on-accent" : "border-line-strong text-muted"
                   }`}
                 >
                   {String.fromCharCode(65 + i)}
@@ -194,7 +194,7 @@ export function FinalTest() {
             type="button"
             onClick={() => move(-1)}
             disabled={step === 0}
-            className="rounded-full border border-line px-5 py-2 text-sm font-semibold text-ink-soft transition-colors enabled:hover:border-accent enabled:hover:text-accent-strong disabled:opacity-40"
+            className="rounded-full border border-line-strong px-5 py-2 text-sm font-semibold text-ink-soft transition-colors enabled:hover:border-accent enabled:hover:text-accent-strong disabled:opacity-40"
           >
             ← Назад
           </button>

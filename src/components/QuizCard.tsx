@@ -68,7 +68,7 @@ export function QuizCard({ kind, slug, questions: source }: { kind: "learn" | "c
         <button
           type="button"
           onClick={restart}
-          className="mt-5 rounded-full border border-line px-5 py-2 text-sm font-semibold text-ink-soft transition-colors hover:border-accent hover:text-accent-strong"
+          className="mt-5 rounded-full border border-line-strong px-5 py-2 text-sm font-semibold text-ink-soft transition-colors hover:border-accent hover:text-accent-strong"
         >
           Пройти ещё раз
         </button>
@@ -119,7 +119,7 @@ export function QuizCard({ kind, slug, questions: source }: { kind: "learn" | "c
                     ? "border-ok bg-ok text-on-accent"
                     : revealed && isPicked
                       ? "border-err bg-err text-on-accent"
-                      : "border-line text-muted"
+                      : "border-line-strong text-muted"
                 }`}
               >
                 {revealed && opt.correct ? "✓" : revealed && isPicked ? "✕" : String.fromCharCode(65 + i)}

@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#101310"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="30" font-weight="800" fill="#c8f53a">ТФ</text>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0.2" x2="1" y2="0.8">
+      <stop offset="0" stop-color="#0A5B70"/>
+      <stop offset="0.5" stop-color="#0F7782"/>
+      <stop offset="1" stop-color="#12838A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">ТФ</text>
 </svg>
