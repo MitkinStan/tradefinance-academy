@@ -3,9 +3,15 @@ import type { NextRequest } from "next/server";
 
 // Site-wide password gate (HTTP Basic auth). The password comes from the SITE_PASSWORD env var;
 // if it is not set (e.g. local development) the site stays open. Any user name is accepted.
+// Mobile browsers (detected by User-Agent) skip the gate. This is a convenience, not security:
+// the User-Agent is trivially spoofed, e.g. by device emulation in desktop DevTools.
+const MOBILE_UA = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i;
+
 export function proxy(request: NextRequest) {
   const password = process.env.SITE_PASSWORD;
   if (!password) return NextResponse.next();
+
+  if (MOBILE_UA.test(request.headers.get("user-agent") ?? "")) return NextResponse.next();
 
   const header = request.headers.get("authorization");
   if (header?.startsWith("Basic ")) {
