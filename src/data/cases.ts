@@ -1,7 +1,11 @@
-// Бизнес-кейсы: рассказ собственника о бизнесе + решения специалиста.
-// Первый кейс — по примеру из ТЗ (крафтовые снеки).
+// Business cases: the owner's story plus the specialist's decisions.
+// The first case follows the example from the spec (craft snacks).
+// The full pool (core + parts A and B) is drawn per session, see src/lib/case-set.ts.
+// A situation may have several correct options; the player requires an exact match.
 
 import type { QuizOption } from "./products";
+import { casesPoolA } from "./cases-pool-a";
+import { casesPoolB } from "./cases-pool-b";
 
 export type CaseQuestion = {
   id: string;
@@ -28,7 +32,7 @@ export type BusinessCase = {
   outcome: string;
 };
 
-export const businessCases: BusinessCase[] = [
+const coreCases: BusinessCase[] = [
   {
     slug: "snacks",
     title: "Крафтовые снеки: сезон, сети и Турция",
@@ -257,10 +261,12 @@ export const businessCases: BusinessCase[] = [
           { text: "Агентский факторинг", correct: true, explanation: "Инструмент именно для покупателей: фактор платит поставщикам 100% сразу, а Алёна возмещает платёж в удобный срок — до 365 дней. Контрактная отсрочка не требуется, один договор покрывает неограниченное число поставщиков. Начальный лимит — от 250 млн ₽, что соразмерно обороту 900 млн." },
           { text: "Кредит на пополнение оборотных средств", correct: false, explanation: "Деньги появятся, но проблема отношений с поставщиками и гибкости останется; плюс залог и кредитная нагрузка. Факторинг решает задачу отсрочки без кредита." },
           { text: "Счёт эскроу", correct: false, explanation: "Эскроу — про безопасные расчёты по конкретному обязательству, а не про системное удлинение отсрочки по 30 поставщикам." },
+          { text: "Непокрытый аккредитив с отсрочкой Банка", correct: true, explanation: "Тоже рабочий вариант при наличии лимита: поставщик получает оплату в свои 30 дней, банк добавляет отсрочку, и Алёна рассчитывается к концу цикла 75 дней. Для системной работы с 30+ поставщиками агентский факторинг удобнее: один договор на всех." },
         ],
         learnLinks: [
           { label: "Агентский факторинг: обзор", href: "/learn/agent-factoring-overview" },
           { label: "Агентский факторинг: условия", href: "/learn/agent-factoring-terms" },
+          { label: "Аккредитив с отсрочкой Банка", href: "/learn/uncovered-deferral" },
         ],
       },
       {
@@ -347,10 +353,11 @@ export const businessCases: BusinessCase[] = [
         options: [
           { text: "Непокрытый аккредитив с отсрочкой Банка", correct: true, explanation: "Банк дополнительно предоставляет отсрочку по аккредитиву: завод получает оплату в свои 20 дней, Игорь возмещает банку через 90 дней, как просит застройщик. В контракте не появляется наценка за отсрочку, платы за пользование лимитом нет, ставка — фикс или плавающая." },
           { text: "Просить завод подождать 90 дней", correct: false, explanation: "Завод не даёт больше 20 дней — переговоры зайдут в тупик, сделка с крупным застройщиком сорвётся." },
-          { text: "Факторинг для застройщика", correct: false, explanation: "Агентский факторинг удлиняет отсрочку покупателя, но здесь сумма и лимиты под крупный проект; к тому же правильнее закрыть разницу отсрочкой банка через аккредитив, который завод уже согласен акцептовать." },
+          { text: "Агентский факторинг", correct: true, explanation: "Тоже подходит: фактор платит заводу в его 20 дней, а Игорь возмещает платёж позже — до 365 дней, так что 90 дней застройщика закрываются. Контрактная отсрочка с заводом не нужна, начальный лимит от 250 млн ₽ соразмерен выручке 1,2 млрд." },
         ],
         learnLinks: [
           { label: "Аккредитив с отсрочкой Банка", href: "/learn/uncovered-deferral" },
+          { label: "Агентский факторинг: условия", href: "/learn/agent-factoring-terms" },
         ],
       },
     ],
@@ -422,6 +429,8 @@ export const businessCases: BusinessCase[] = [
     outcome: "Дочки работают в лимите головной через инструктирующую сторону, элеваторы получают оплату сразу через аккредитив с досрочным платежом, китайские удобрения оплачены расчётным аккредитивом в юанях.",
   },
 ];
+
+export const businessCases: BusinessCase[] = [...coreCases, ...casesPoolA, ...casesPoolB];
 
 export function findCase(slug: string): BusinessCase | undefined {
   return businessCases.find((c) => c.slug === slug);

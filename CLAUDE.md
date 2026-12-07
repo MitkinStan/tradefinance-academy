@@ -20,6 +20,7 @@ This is a static MVP for employee training. There is no AI/LLM generation, no ba
 - User progress is stored only in `localStorage` (`src/lib/progress.ts`) under the versioned key `tf-progress-v1`. If the `Progress` shape changes, bump the key version.
 
 - Deal schemes live in `src/data/schemes.ts` keyed by block slug and are rendered by `DealScheme` as sequence diagrams (actors = columns, flows = rows). Blocks 3.3 and 5.1 have no scheme. No Sber logos for now (explicit decision).
+- Cases: pool of 30 (`cases.ts` core + `cases-pool-a.ts` + `cases-pool-b.ts`). `/cases` shows a per-session set of 6 (`src/lib/case-set.ts`, `sessionStorage` key `tf-case-set-v1`, unpassed cases first, "Другие кейсы" redraws). Case situations are multi-select: any number of options may be `correct`, and a situation counts only on an exact match.
 - Quiz/case options are shuffled deterministically (`src/lib/shuffle.ts`, hydration-safe); the final test (`FinalTest.tsx`) uses true random draws. A block counts as passed when `isPassed` is true (score/total ≥ 2/3). External-store snapshots must be cached (`getProgressSnapshot`), otherwise `useSyncExternalStore` loops.
 - `src/proxy.ts` (Next 16 replacement for middleware) gates the site with HTTP Basic auth when `SITE_PASSWORD` is set. Deploys: Vercel, auto-deploy from `main` of `MitkinStan/tradefinance-academy`. All commits must be authored as MitkinStan. `tz/` and `.omc/` are gitignored.
 

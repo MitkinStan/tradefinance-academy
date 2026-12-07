@@ -7,15 +7,17 @@ import { isPassed, saveBlockResult } from "@/lib/progress";
 import { withShuffledOptions } from "@/lib/shuffle";
 
 /**
- * Плеер кейса: рассказ собственника → ситуации с выбором решения → итог.
- * После каждого выбора — объяснение, почему вариант верный или нет.
+ * Case player: owner's story → situations with multi-select answers → outcome.
+ * A situation may have several correct products; it counts only on an exact match.
+ * After checking, every selected or missed option is explained.
  */
 export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
   const [round, setRound] = useState(0);
   const [started, setStarted] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [step, setStep] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number[]>([]);
+  const [checked, setChecked] = useState(false);
   const [correct, setCorrect] = useState(0);
   const [finished, setFinished] = useState(false);
 
@@ -25,18 +27,26 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
     [businessCase.questions, round],
   );
   const q = questions[step];
-  const option = picked !== null ? q.options[picked] : null;
+  // An answer counts only when the selection matches the set of correct options exactly.
+  const answeredRight = checked && q.options.every((opt, i) => opt.correct === selected.includes(i));
+  const correctCount = q.options.filter((opt) => opt.correct).length;
 
-  function pick(index: number) {
-    if (picked !== null) return;
-    setPicked(index);
-    if (q.options[index].correct) setCorrect((c) => c + 1);
+  function toggle(index: number) {
+    if (checked) return;
+    setSelected((s) => (s.includes(index) ? s.filter((i) => i !== index) : [...s, index]));
+  }
+
+  function check() {
+    if (checked || selected.length === 0) return;
+    setChecked(true);
+    if (q.options.every((opt, i) => opt.correct === selected.includes(i))) setCorrect((c) => c + 1);
   }
 
   function next() {
     if (step + 1 < questions.length) {
       setStep((s) => s + 1);
-      setPicked(null);
+      setSelected([]);
+      setChecked(false);
       requestAnimationFrame(() => headingRef.current?.focus());
     } else {
       saveBlockResult("cases", businessCase.slug, correct, questions.length);
@@ -47,7 +57,8 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
   function restart() {
     setRound((r) => r + 1);
     setStep(0);
-    setPicked(null);
+    setSelected([]);
+    setChecked(false);
     setCorrect(0);
     setFinished(false);
     setStarted(true);
@@ -143,53 +154,100 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
         <p className="text-[15px] leading-relaxed">{q.situation}</p>
       </div>
 
-      <h2 ref={headingRef} tabIndex={-1} className="outline-none text-lg font-semibold sm:text-xl">{q.question}</h2>
+      <div>
+        <h2 ref={headingRef} tabIndex={-1} className="outline-none text-lg font-semibold sm:text-xl">{q.question}</h2>
+        <p className="mt-1 text-sm text-muted">Отметьте все подходящие варианты: верных может быть несколько.</p>
+      </div>
 
       <div className="flex flex-col gap-2.5">
         {q.options.map((opt, i) => {
-          const isPicked = picked === i;
-          const revealed = picked !== null;
-          const state = revealed
+          const isSelected = selected.includes(i);
+          const missed = checked && opt.correct && !isSelected;
+          const state = checked
             ? opt.correct
-              ? "border-ok bg-ok-soft"
-              : isPicked
+              ? isSelected
+                ? "border-ok bg-ok-soft"
+                : "border-dashed border-ok"
+              : isSelected
                 ? "border-err bg-err-soft"
                 : "border-line opacity-60"
-            : "border-line hover:border-accent hover:bg-accent-soft/50";
+            : isSelected
+              ? "border-accent bg-accent-soft/50"
+              : "border-line hover:border-accent hover:bg-accent-soft/50";
+          const mark = checked
+            ? opt.correct
+              ? "border-ok bg-ok text-on-accent"
+              : isSelected
+                ? "border-err bg-err text-on-accent"
+                : "border-line text-transparent"
+            : isSelected
+              ? "border-accent bg-accent text-on-accent"
+              : "border-line text-transparent";
           return (
             <button
               key={i}
               type="button"
-              onClick={() => pick(i)}
-              aria-disabled={revealed}
+              onClick={() => toggle(i)}
+              aria-pressed={isSelected}
+              aria-disabled={checked}
               className={`flex items-start gap-3 rounded-xl border-2 p-3.5 text-left text-[15px] font-medium transition-all ${state}`}
             >
               <span
-                className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold ${
-                  revealed && opt.correct
-                    ? "border-ok bg-ok text-on-accent"
-                    : revealed && isPicked
-                      ? "border-err bg-err text-on-accent"
-                      : "border-line text-muted"
-                }`}
+                aria-hidden="true"
+                className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border text-xs font-bold ${mark}`}
               >
-                {revealed && opt.correct ? "✓" : revealed && isPicked ? "✕" : String.fromCharCode(65 + i)}
+                {checked && !opt.correct && isSelected ? "✕" : "✓"}
               </span>
-              <span>{opt.text}</span>
+              <span className="flex-1">
+                {opt.text}
+                {missed && <span className="ml-2 text-xs font-semibold text-ok">— тоже подходит</span>}
+              </span>
             </button>
           );
         })}
       </div>
 
-      {option && (
+      {!checked && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={check}
+            disabled={selected.length === 0}
+            className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Проверить
+          </button>
+        </div>
+      )}
+
+      {checked && (
         <div
           className={`fade-in rounded-xl border-l-4 p-4 text-sm leading-relaxed ${
-            option.correct ? "border-ok bg-ok-soft" : "border-err bg-err-soft"
+            answeredRight ? "border-ok bg-ok-soft" : "border-err bg-err-soft"
           }`}
           role="status"
         >
-          <strong className="mr-1">{option.correct ? "Верное решение." : "Не оптимально."}</strong>
-          {option.explanation}
+          <strong>
+            {answeredRight
+              ? correctCount > 1
+                ? `Верно: подходят все ${correctCount} отмеченных продукта.`
+                : "Верное решение."
+              : correctCount > 1
+                ? `Не совсем: здесь подходят ${correctCount} варианта.`
+                : "Не оптимально."}
+          </strong>
+          <ul className="mt-2 flex flex-col gap-2">
+            {q.options.map((opt, i) =>
+              opt.correct || selected.includes(i) ? (
+                <li key={i}>
+                  <span className={`font-semibold ${opt.correct ? "text-ok" : "text-err"}`}>
+                    {opt.correct ? "✓" : "✕"} {opt.text}.
+                  </span>{" "}
+                  {opt.explanation}
+                </li>
+              ) : null,
+            )}
+          </ul>
           <div className="mt-3 flex flex-wrap gap-2">
             {q.learnLinks.map((l) => (
               <Link
@@ -204,7 +262,7 @@ export function CasePlayer({ businessCase }: { businessCase: BusinessCase }) {
         </div>
       )}
 
-      {picked !== null && (
+      {checked && (
         <div className="flex justify-end">
           <button
             type="button"
