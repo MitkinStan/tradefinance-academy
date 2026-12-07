@@ -60,7 +60,10 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
       <header className="mt-4">
         <div className="flex items-center gap-3">
           <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-on-accent">{block.no}</span>
-          <span className="text-xs font-semibold uppercase tracking-widest text-muted">{section.title}</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-muted">
+            {section.title}
+            {block.group ? ` · ${block.group}` : ""}
+          </span>
         </div>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">{block.title}</h1>
         <p className="mt-2 text-[15px] font-medium text-accent-strong">{block.tagline}</p>
@@ -113,6 +116,65 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
                 </ul>
               </div>
             ))}
+          </section>
+        )}
+
+        {/* Словарь терминов */}
+        {block.glossary && block.glossary.length > 0 && (
+          <section className="rounded-2xl border border-line bg-card p-5 sm:p-7">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-accent">Словарь терминов</h2>
+            <dl className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {block.glossary.map((entry) => (
+                <div key={entry.term} className="text-sm leading-relaxed">
+                  <dt className="font-semibold text-ink-soft">{entry.term}</dt>
+                  <dd className="mt-0.5 text-muted">{entry.definition}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {/* Матрица сравнения */}
+        {block.comparison && (
+          <section className="rounded-2xl border border-line bg-card p-5 sm:p-7">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-accent">{block.comparison.title}</h2>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full min-w-[560px] border-collapse text-sm">
+                <thead>
+                  <tr>
+                    <th scope="col" className="border-b border-line px-3 py-2.5 text-left align-bottom font-semibold text-muted">
+                      Параметр
+                    </th>
+                    {block.comparison.columns.map((col) => (
+                      <th
+                        key={col}
+                        scope="col"
+                        className="border-b border-line px-3 py-2.5 text-left align-bottom font-bold text-accent-strong"
+                      >
+                        {col}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {block.comparison.rows.map((row) => (
+                    <tr key={row.label} className="align-top">
+                      <th scope="row" className="border-b border-line px-3 py-3 text-left font-semibold text-ink-soft">
+                        {row.label}
+                      </th>
+                      {row.values.map((value, i) => (
+                        <td key={i} className="border-b border-line px-3 py-3 leading-relaxed text-ink-soft">
+                          {value}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {block.comparison.note && (
+              <p className="mt-3 text-xs leading-relaxed text-muted">{block.comparison.note}</p>
+            )}
           </section>
         )}
 

@@ -60,7 +60,7 @@ export default function Home() {
             {[
               { no: "01", title: "Обучение", hint: `${blocks.length} блоков с мини-тестами`, href: "/learn" },
               { no: "02", title: "Бизнес-кейсы", hint: `${businessCases.length} историй собственников`, href: "/cases" },
-              { no: "03", title: "Итоговый тест", hint: "20 вопросов, порог 80%", href: "/test" },
+              { no: "03", title: "Итоговый тест", hint: "24 вопроса, порог 80%", href: "/test" },
             ].map((item) => (
               <li key={item.no}>
                 <Link

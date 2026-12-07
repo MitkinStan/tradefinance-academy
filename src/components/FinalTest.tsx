@@ -33,7 +33,7 @@ function buildAttempt(): Question[] {
 }
 
 /**
- * Итоговое тестирование: 20 вопросов (по 4 на раздел), выборка новая при каждом прохождении.
+ * Итоговое тестирование: по 4 вопроса на раздел обучения, выборка новая при каждом прохождении.
  * Проверка — только в конце, с разбором ошибок и ссылками на блоки.
  */
 export function FinalTest() {
@@ -43,7 +43,7 @@ export function FinalTest() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [finished, setFinished] = useState(false);
 
-  const total = attempt?.length ?? 20;
+  const total = attempt?.length ?? sections.length * PER_SECTION;
   const passMark = Math.ceil(total * 0.8);
 
   function start() {

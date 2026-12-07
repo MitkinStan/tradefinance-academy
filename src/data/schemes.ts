@@ -33,6 +33,26 @@ const factFlows = (financing: string, extra: SchemeFlow[] = []): SchemeFlow[] =>
   ...extra,
 ];
 
+// Deferral of the beneficiary with discounting: shared by the three China partner banks.
+const chinaDiscountFlows: SchemeFlow[] = [
+  { from: "seller", to: "importer", n: "1", label: "Поставка с коммерческой отсрочкой" },
+  { from: "seller", to: "partner", n: "2", label: "Документы по аккредитиву" },
+  { from: "partner", to: "sber", n: "3", label: "Документы на проверку" },
+  { from: "partner", to: "seller", n: "4", label: "Досрочный платёж за вычетом дисконтирования" },
+  { from: "importer", to: "sber", n: "5", label: "Возмещение по окончании отсрочки" },
+  { from: "sber", to: "partner", n: "6", label: "Платёж в дату отсрочки" },
+];
+
+const chinaDiscountScheme = (partner: string): Scheme => ({
+  actors: [
+    { id: "seller", label: "Поставщик, Китай", tone: "partner" },
+    { id: "partner", label: partner, tone: "bank" },
+    { id: "sber", label: "Сбербанк", tone: "bank" },
+    { id: "importer", label: "Покупатель (РФ)", tone: "client" },
+  ],
+  flows: chinaDiscountFlows,
+});
+
 export const schemes: Record<string, Scheme> = {
   "covered-letter": {
     actors: lcActors("Покупатель", "Поставщик"),
@@ -158,6 +178,93 @@ export const schemes: Record<string, Scheme> = {
       { from: "buyer", to: "factor", n: "2", label: "Поручение на оплату" },
       { from: "factor", to: "supplier", n: "3", label: "Оплата 100%" },
       { from: "buyer", to: "factor", n: "4", label: "Возврат платежа и комиссия" },
+    ],
+  },
+  // Международный бизнес (раздел 6).
+  "intl-india-lc": {
+    actors: [
+      { id: "buyer", label: "Покупатель (РФ)", tone: "client" },
+      { id: "sber", label: "Сбербанк", tone: "bank" },
+      { id: "filial", label: "Филиал Сбера, Индия", tone: "bank" },
+      { id: "seller", label: "Поставщик, Индия", tone: "partner" },
+    ],
+    flows: [
+      { from: "buyer", to: "sber", n: "1", label: "Заявление на аккредитив" },
+      { from: "sber", to: "filial", n: "2", label: "Выпуск и авизование" },
+      { from: "filial", to: "seller", n: "3", label: "Авизование аккредитива" },
+      { from: "seller", to: "buyer", n: "4", label: "Поставка" },
+      { from: "seller", to: "filial", n: "5", label: "Документы" },
+      { from: "filial", to: "seller", n: "6", label: "Платёж в INR (при необходимости досрочно)" },
+      { from: "buyer", to: "sber", n: "7", label: "Погашение (при отсрочке)" },
+    ],
+  },
+  "intl-india-guarantee": {
+    actors: [
+      { id: "buyer", label: "Покупатель (РФ)", tone: "client" },
+      { id: "cg", label: "Банк-контргарант (РФ)", tone: "bank" },
+      { id: "filial", label: "Филиал Сбера, Индия", tone: "bank" },
+      { id: "seller", label: "Поставщик, Индия", tone: "partner" },
+    ],
+    flows: [
+      { from: "buyer", to: "cg", n: "1", label: "Обращение за контргарантией" },
+      { from: "cg", to: "filial", n: "2", label: "Контргарантия (СПФС/Finline)" },
+      { from: "filial", to: "seller", n: "3", label: "Банковская гарантия" },
+      { from: "seller", to: "buyer", n: "4", label: "Поставка с отсрочкой" },
+    ],
+  },
+  "intl-china-sber": {
+    actors: [
+      { id: "importer", label: "Импортёр (РФ)", tone: "client" },
+      { id: "sber", label: "Сбербанк", tone: "bank" },
+      { id: "partner", label: "Банк-партнёр, Китай", tone: "bank" },
+      { id: "seller", label: "Поставщик, Китай", tone: "partner" },
+    ],
+    flows: [
+      { from: "importer", to: "sber", n: "1", label: "Заявление на аккредитив" },
+      { from: "sber", to: "partner", n: "2", label: "Выпуск аккредитива" },
+      { from: "partner", to: "seller", n: "3", label: "Авизование" },
+      { from: "seller", to: "importer", n: "4", label: "Поставка товара" },
+      { from: "seller", to: "partner", n: "5", label: "Документы для оплаты" },
+      { from: "partner", to: "sber", n: "6", label: "Документы в Сбербанк" },
+      { from: "sber", to: "partner", n: "7", label: "Платёж в CNY" },
+      { from: "sber", to: "importer", n: "8", label: "Отсрочка (CNY/RUB)" },
+      { from: "importer", to: "sber", n: "9", label: "Погашение после отсрочки" },
+    ],
+  },
+  "intl-china-shanghai": chinaDiscountScheme("Банк Шанхай (подтв. ВТБ Шанхай)"),
+  "intl-china-kunlun": chinaDiscountScheme("Bank of K (KunLun)"),
+  "intl-china-bankd": chinaDiscountScheme("Bank of D"),
+  "intl-export-lc": {
+    actors: [
+      { id: "buyer", label: "Покупатель за рубежом", tone: "partner" },
+      { id: "bbank", label: "Банк покупателя", tone: "bank" },
+      { id: "sber", label: "Сбербанк", tone: "bank" },
+      { id: "exporter", label: "Экспортёр (РФ)", tone: "client" },
+    ],
+    flows: [
+      { from: "buyer", to: "bbank", n: "1", label: "Заявление на аккредитив" },
+      { from: "bbank", to: "sber", n: "2", label: "Аккредитив в пользу экспортёра" },
+      { from: "sber", to: "exporter", n: "3", label: "Авизование и подтверждение" },
+      { from: "exporter", to: "buyer", n: "4", label: "Поставка по контракту" },
+      { from: "exporter", to: "sber", n: "5", label: "Документы на оплату" },
+      { from: "sber", to: "exporter", n: "6", label: "Платёж против документов" },
+    ],
+  },
+  "intl-agent-lc": {
+    actors: [
+      { id: "client", label: "Клиент (РФ)", tone: "client" },
+      { id: "sber", label: "Сбербанк", tone: "bank" },
+      { id: "agent", label: "Платёжный агент", tone: "partner" },
+      { id: "seller", label: "Поставщик", tone: "partner" },
+    ],
+    flows: [
+      { from: "client", to: "sber", n: "1", label: "Заявление на аккредитив в пользу агента" },
+      { from: "sber", to: "agent", n: "2", label: "Выпуск аккредитива (сумма + комиссия)" },
+      { from: "agent", to: "seller", n: "3", label: "Платёж по договору" },
+      { from: "agent", to: "sber", n: "4", label: "Документ исполнения (MT103 или поручение)" },
+      { from: "sber", to: "agent", n: "5", label: "Средства на счёт агента" },
+      { from: "sber", to: "client", n: "6", label: "Опция: отсрочка платежа" },
+      { from: "client", to: "sber", n: "7", label: "Опция: возмещение финансирования" },
     ],
   },
 };
